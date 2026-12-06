@@ -3669,7 +3669,7 @@ export interface paths {
         };
         /**
          * List metric observations
-         * @description Observations, newest window first (then metric, variant, subject). Each is a number a workflow recorded for a
+         * @description Observations, newest window first, then the order they were recorded in (newest first). Each is a number a workflow recorded for a
          *     metric, variant and window — observations, not conclusions: nothing here compares variants or says what caused
          *     a number. 422 for a window that isn't a day, week or month. EDITOR and above.
          */
@@ -18554,6 +18554,11 @@ export interface components {
             windowStart: string;
             /** Value */
             value: number;
+            /**
+             * Unit
+             * @default
+             */
+            unit: string;
             /** Workflowname */
             workflowName?: string | null;
             /** Workflowslug */
@@ -18577,6 +18582,31 @@ export interface components {
              * Format: date
              */
             lastWindow: string;
+            /**
+             * Total
+             * @default 0
+             */
+            total: number;
+            /**
+             * Recentcount
+             * @default 0
+             */
+            recentCount: number;
+            /**
+             * Recenttotal
+             * @default 0
+             */
+            recentTotal: number;
+            /**
+             * Unit
+             * @default
+             */
+            unit: string;
+            /**
+             * Mixedunits
+             * @default false
+             */
+            mixedUnits: boolean;
         };
         /** ModelPullRequest */
         ModelPullRequest: {
