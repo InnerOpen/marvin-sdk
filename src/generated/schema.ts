@@ -322,7 +322,8 @@ export interface paths {
          * Refresh Access Token
          * @description Refreshes an access token for an currently authenticated user.
          *
-         *     Requires a valid existing access token (either via cookie or Authorization header).
+         *     Requires a signed-in session (cookie or Authorization header). API tokens are refused: the new token is not
+         *     bound to a workspace and would outlive revoking them.
          *     Generates a new access token with a new expiration time.
          *     Also dispatches an event to the event bus upon successful token refresh.
          *

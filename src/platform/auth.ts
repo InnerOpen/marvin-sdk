@@ -12,6 +12,8 @@ export class AuthModule {
 
   /**
    * Refresh access token
+   *
+   * Needs a signed-in session. API tokens are refused.
    */
   async refresh(): Promise<AuthToken> {
     const response = await this.http.get<{ access_token: string; token_type: string }>('/api/auth/refresh');
