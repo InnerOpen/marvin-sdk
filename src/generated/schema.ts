@@ -12701,11 +12701,8 @@ export interface components {
             metadataJson?: {
                 [key: string]: unknown;
             } | null;
-            /**
-             * Uploadedby
-             * Format: uuid4
-             */
-            uploadedBy: string;
+            /** Uploadedby */
+            uploadedBy: string | null;
             /**
              * Tags
              * @default []
@@ -15805,11 +15802,8 @@ export interface components {
             metadataJson?: {
                 [key: string]: unknown;
             } | null;
-            /**
-             * Uploadedby
-             * Format: uuid4
-             */
-            uploadedBy: string;
+            /** Uploadedby */
+            uploadedBy: string | null;
             /**
              * Tags
              * @default []
@@ -20803,11 +20797,8 @@ export interface components {
             metadataJson?: {
                 [key: string]: unknown;
             } | null;
-            /**
-             * Createdby
-             * Format: uuid4
-             */
-            createdBy: string;
+            /** Createdby */
+            createdBy: string | null;
             /**
              * Tags
              * @default []
