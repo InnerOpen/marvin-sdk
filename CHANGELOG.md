@@ -1,3 +1,19 @@
+# [8.0.0](https://github.com/InnerOpen/marvin-sdk/compare/v7.20.0...v8.0.0) (2026-12-15)
+
+
+### Code Refactoring
+
+* drop the legacy Forms management API ([8138082](https://github.com/InnerOpen/marvin-sdk/commit/8138082120b20448ba848d449b1852384129c797))
+
+
+### BREAKING CHANGES
+
+* FormsModule loses list, get, create, update, delete and
+getSubmissions, and the PlatformFormCreate and PlatformFormUpdate types are
+gone. getPublishedForm and submitForm stay; PlatformForm and
+PlatformFormSubmission are now the published definition and the submit
+response.
+
 # [7.20.0](https://github.com/InnerOpen/marvin-sdk/compare/v7.19.0...v7.20.0) (2026-11-09)
 
 
