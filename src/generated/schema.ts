@@ -5101,6 +5101,7 @@ export interface paths {
         };
         /**
          * Check Email Configuration Status
+         * @deprecated
          * @description Checks and returns the status of the SMTP email configuration.
          *
          *     Indicates whether the SMTP settings are enabled in the application configuration,
@@ -5108,11 +5109,14 @@ export interface paths {
          *
          *     Returns:
          *         EmailReady: A Pydantic model indicating if the email (SMTP) service is ready.
+         *
+         *     Deprecated: use `/admin/email/platform-smtp`.
          */
         get: operations["check_email_config_api_admin_email_get"];
         put?: never;
         /**
          * Send a Test Email
+         * @deprecated
          * @description Sends a test email to the email address specified in the request body.
          *
          *     This endpoint is used to verify that the SMTP email service is correctly
@@ -8124,8 +8128,11 @@ export interface paths {
         };
         /**
          * Trash summary
+         * @deprecated
          * @description How many entries are in the Trash and how long it keeps them (`effective_days`, 0 = until
          *     emptied; the platform default and this workspace's override beside it). Declared before `/{item_id}`.
+         *
+         *     Deprecated: use `/platform/trash`.
          */
         get: operations["trash_summary_api_platform_entries_trash_get"];
         put?: never;
@@ -8147,8 +8154,9 @@ export interface paths {
         put?: never;
         /**
          * Empty the Trash
+         * @deprecated
          * @description Delete every entry in the Trash forever (ADMIN/OWNER). Each goes through the normal delete, so
-         *     `entry_deleted` fires per entry. Returns `{deleted: n}`.
+         *     `entry_deleted` fires per entry. Returns `{deleted: n}`. Deprecated: use `/platform/trash`.
          */
         post: operations["empty_trash_api_platform_entries_trash_empty_post"];
         delete?: never;
@@ -9375,7 +9383,8 @@ export interface paths {
         };
         /**
          * Export Workspace (Pretty)
-         * @description Export workspace with pretty-printed JSON.
+         * @deprecated
+         * @description Export workspace with pretty-printed JSON. Deprecated: same payload as `/export`.
          *
          *     Args:
          *         include_system_types: Whether to include system entry types
