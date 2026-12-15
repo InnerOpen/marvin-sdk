@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1469,10 +1469,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listworkspaceslug_4" class="md-nav__link">
+  <a href="#getpublishedformworkspaceslug-formslug" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list(workspaceSlug)
+        getPublishedForm(workspaceSlug, formSlug)
       
     </span>
   </a>
@@ -1480,10 +1480,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#getsubmissionsworkspaceslug-formid" class="md-nav__link">
+  <a href="#submitformworkspaceslug-formslug-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        getSubmissions(workspaceSlug, formId)
+        submitForm(workspaceSlug, formSlug, data)
       
     </span>
   </a>
@@ -1508,7 +1508,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listworkspaceslug_5" class="md-nav__link">
+  <a href="#listworkspaceslug_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         list(workspaceSlug)
@@ -1547,7 +1547,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listworkspaceslug_6" class="md-nav__link">
+  <a href="#listworkspaceslug_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         list(workspaceSlug)
@@ -2818,10 +2818,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listworkspaceslug_4" class="md-nav__link">
+  <a href="#getpublishedformworkspaceslug-formslug" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list(workspaceSlug)
+        getPublishedForm(workspaceSlug, formSlug)
       
     </span>
   </a>
@@ -2829,10 +2829,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#getsubmissionsworkspaceslug-formid" class="md-nav__link">
+  <a href="#submitformworkspaceslug-formslug-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        getSubmissions(workspaceSlug, formId)
+        submitForm(workspaceSlug, formSlug, data)
       
     </span>
   </a>
@@ -2857,7 +2857,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listworkspaceslug_5" class="md-nav__link">
+  <a href="#listworkspaceslug_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         list(workspaceSlug)
@@ -2896,7 +2896,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listworkspaceslug_6" class="md-nav__link">
+  <a href="#listworkspaceslug_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         list(workspaceSlug)
@@ -3168,16 +3168,17 @@
 <div class="language-typescript highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">workspaceMembers</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">,</span><span class="w"> </span><span class="nx">userId</span><span class="p">);</span>
 </span></code></pre></div>
 <h2 id="forms">Forms<a class="headerlink" href="#forms" title="Permanent link">&para;</a></h2>
-<h3 id="listworkspaceslug_4"><code>list(workspaceSlug)</code><a class="headerlink" href="#listworkspaceslug_4" title="Permanent link">&para;</a></h3>
-<p>List all forms.</p>
-<div class="language-typescript highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">forms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">forms</span><span class="p">.</span><span class="nx">list</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">);</span>
+<p>A form is a submittable entry type. Create and edit it with the entry types module, and read what was submitted as entries of that type.</p>
+<h3 id="getpublishedformworkspaceslug-formslug"><code>getPublishedForm(workspaceSlug, formSlug)</code><a class="headerlink" href="#getpublishedformworkspaceslug-formslug" title="Permanent link">&para;</a></h3>
+<p>Fetch a form's definition.</p>
+<div class="language-typescript highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">form</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">forms</span><span class="p">.</span><span class="nx">getPublishedForm</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">,</span><span class="w"> </span><span class="s1">'contact'</span><span class="p">);</span>
 </span></code></pre></div>
-<h3 id="getsubmissionsworkspaceslug-formid"><code>getSubmissions(workspaceSlug, formId)</code><a class="headerlink" href="#getsubmissionsworkspaceslug-formid" title="Permanent link">&para;</a></h3>
-<p>Get form submissions.</p>
-<div class="language-typescript highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">submissions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">forms</span><span class="p">.</span><span class="nx">getSubmissions</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">,</span><span class="w"> </span><span class="nx">formId</span><span class="p">);</span>
+<h3 id="submitformworkspaceslug-formslug-data"><code>submitForm(workspaceSlug, formSlug, data)</code><a class="headerlink" href="#submitformworkspaceslug-formslug-data" title="Permanent link">&para;</a></h3>
+<p>Submit to a form.</p>
+<div class="language-typescript highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">forms</span><span class="p">.</span><span class="nx">submitForm</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">,</span><span class="w"> </span><span class="s1">'contact'</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">);</span>
 </span></code></pre></div>
 <h2 id="scheduled-tasks">Scheduled Tasks<a class="headerlink" href="#scheduled-tasks" title="Permanent link">&para;</a></h2>
-<h3 id="listworkspaceslug_5"><code>list(workspaceSlug)</code><a class="headerlink" href="#listworkspaceslug_5" title="Permanent link">&para;</a></h3>
+<h3 id="listworkspaceslug_4"><code>list(workspaceSlug)</code><a class="headerlink" href="#listworkspaceslug_4" title="Permanent link">&para;</a></h3>
 <p>List all scheduled tasks.</p>
 <div class="language-typescript highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">tasks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">scheduledTasks</span><span class="p">.</span><span class="nx">list</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">);</span>
 </span></code></pre></div>
@@ -3190,7 +3191,7 @@
 </span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="p">});</span>
 </span></code></pre></div>
 <h2 id="api-clients">API Clients<a class="headerlink" href="#api-clients" title="Permanent link">&para;</a></h2>
-<h3 id="listworkspaceslug_6"><code>list(workspaceSlug)</code><a class="headerlink" href="#listworkspaceslug_6" title="Permanent link">&para;</a></h3>
+<h3 id="listworkspaceslug_5"><code>list(workspaceSlug)</code><a class="headerlink" href="#listworkspaceslug_5" title="Permanent link">&para;</a></h3>
 <p>List all API clients (site client tokens).</p>
 <div class="language-typescript highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">clients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">platform</span><span class="p">.</span><span class="nx">apiClients</span><span class="p">.</span><span class="nx">list</span><span class="p">(</span><span class="s1">'my-workspace'</span><span class="p">);</span>
 </span></code></pre></div>
@@ -3336,10 +3337,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
