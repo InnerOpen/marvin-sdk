@@ -2935,6 +2935,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/workspaces/{group_id}/email-templates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview an Email Template
+         * @description The email this subject and body would send, rendered by the code that sends it (this workspace's brand,
+         *     the same sandboxed Jinja) with sample values. Nothing is saved or sent. Workspace OWNER/ADMIN, as editing is.
+         */
+        post: operations["preview_template_api_platform_workspaces__group_id__email_templates_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/groups/email-branding": {
         parameters: {
             query?: never;
@@ -13671,6 +13692,11 @@ export interface components {
              */
             actionKinds: string[];
             /**
+             * Handlers
+             * @default []
+             */
+            handlers: string[];
+            /**
              * Operations
              * @default []
              */
@@ -15475,6 +15501,44 @@ export interface components {
              * @default true
              */
             enabled: boolean;
+        };
+        /**
+         * EmailTemplatePreviewRead
+         * @description The subject and the HTML a send of this template would produce.
+         */
+        EmailTemplatePreviewRead: {
+            /** Subject */
+            subject: string;
+            /** Html */
+            html: string;
+        };
+        /**
+         * EmailTemplatePreviewRequest
+         * @description What the editor shows now, saved or not. Rendered as a send would render it, with sample values.
+         */
+        EmailTemplatePreviewRequest: {
+            /**
+             * Templatetype
+             * @description Type of email; a system type's required variables are not enforced in a preview
+             * @default custom
+             */
+            templateType: string;
+            /**
+             * Subject
+             * @description Email subject line - supports Jinja2 variables
+             * @default
+             */
+            subject: string;
+            /**
+             * Bodymarkdown
+             * @description Markdown body, placed in the email layout with the workspace's brand
+             */
+            bodyMarkdown?: string | null;
+            /**
+             * Customhtml
+             * @description Full custom HTML - if set, overrides body_markdown
+             */
+            customHtml?: string | null;
         };
         /**
          * EmailTemplateRead
@@ -29745,6 +29809,41 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_template_api_platform_workspaces__group_id__email_templates_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailTemplatePreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailTemplatePreviewRead"];
                 };
             };
             /** @description Validation Error */
