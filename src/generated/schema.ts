@@ -13531,7 +13531,7 @@ export interface components {
              * Retries
              * @default []
              */
-            retries: components["schemas"]["marvin__schemas__group__automation__IntegrationRetryRead"][];
+            retries: components["schemas"]["ExecutionRetryRead"][];
         };
         /**
          * AutomationExecutionRead
@@ -16968,6 +16968,47 @@ export interface components {
             name: string;
         };
         /**
+         * ExecutionRetryRead
+         * @description A failed integration step's retry chain — pending, parked (waiting for the connection), or done.
+         */
+        ExecutionRetryRead: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Status */
+            status: string;
+            /** Integrationslug */
+            integrationSlug: string;
+            /** Action */
+            action: string;
+            /** Code */
+            code: string;
+            /** Stepindex */
+            stepIndex: number;
+            /** Entryid */
+            entryId?: string | null;
+            /**
+             * Attempt
+             * @default 0
+             */
+            attempt: number;
+            /**
+             * Maxattempts
+             * @default 0
+             */
+            maxAttempts: number;
+            /** Nextattemptat */
+            nextAttemptAt?: string | null;
+            /** Finishedat */
+            finishedAt?: string | null;
+            /** Lasterror */
+            lastError?: string | null;
+            /** Originexecutionid */
+            originExecutionId?: string | null;
+        };
+        /**
          * FeatureStatusRead
          * @description One row of Admin → Site Settings → Features Status: a feature as it is in force.
          */
@@ -17976,6 +18017,66 @@ export interface components {
         IntegrationResolveResult: {
             /** Resolved */
             resolved: number;
+        };
+        /**
+         * IntegrationRetryRead
+         * @description A failed workflow step that is waiting to be retried (or running right now).
+         */
+        IntegrationRetryRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+            /**
+             * Automationid
+             * Format: uuid
+             */
+            automationId: string;
+            /** Automationname */
+            automationName?: string | null;
+            /**
+             * Automationenabled
+             * @default true
+             */
+            automationEnabled: boolean;
+            /** Entryid */
+            entryId?: string | null;
+            /** Entrytitle */
+            entryTitle?: string | null;
+            /**
+             * Entryexists
+             * @default false
+             */
+            entryExists: boolean;
+            /** Integrationid */
+            integrationId?: string | null;
+            /** Integrationname */
+            integrationName?: string | null;
+            /** Integrationslug */
+            integrationSlug: string;
+            /** Provider */
+            provider: string;
+            /** Providername */
+            providerName: string;
+            /** Action */
+            action: string;
+            /** Code */
+            code: string;
+            /** Attempt */
+            attempt: number;
+            /** Maxattempts */
+            maxAttempts: number;
+            /** Nextattemptat */
+            nextAttemptAt?: string | null;
+            /** Leaseuntil */
+            leaseUntil?: string | null;
+            /** Lasterror */
+            lastError?: string | null;
+            /** Createdat */
+            createdAt?: string | null;
         };
         /**
          * IntegrationUpdate
@@ -25081,107 +25182,6 @@ export interface components {
             /** Isactive */
             isActive: boolean;
         };
-        /**
-         * IntegrationRetryRead
-         * @description A failed integration step's retry chain — pending, parked (waiting for the connection), or done.
-         */
-        marvin__schemas__group__automation__IntegrationRetryRead: {
-            /**
-             * Id
-             * Format: uuid4
-             */
-            id: string;
-            /** Status */
-            status: string;
-            /** Integrationslug */
-            integrationSlug: string;
-            /** Action */
-            action: string;
-            /** Code */
-            code: string;
-            /** Stepindex */
-            stepIndex: number;
-            /** Entryid */
-            entryId?: string | null;
-            /**
-             * Attempt
-             * @default 0
-             */
-            attempt: number;
-            /**
-             * Maxattempts
-             * @default 0
-             */
-            maxAttempts: number;
-            /** Nextattemptat */
-            nextAttemptAt?: string | null;
-            /** Finishedat */
-            finishedAt?: string | null;
-            /** Lasterror */
-            lastError?: string | null;
-            /** Originexecutionid */
-            originExecutionId?: string | null;
-        };
-        /**
-         * IntegrationRetryRead
-         * @description A failed workflow step that is waiting to be retried (or running right now).
-         */
-        marvin__schemas__group__integration__IntegrationRetryRead: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Status */
-            status: string;
-            /**
-             * Automationid
-             * Format: uuid
-             */
-            automationId: string;
-            /** Automationname */
-            automationName?: string | null;
-            /**
-             * Automationenabled
-             * @default true
-             */
-            automationEnabled: boolean;
-            /** Entryid */
-            entryId?: string | null;
-            /** Entrytitle */
-            entryTitle?: string | null;
-            /**
-             * Entryexists
-             * @default false
-             */
-            entryExists: boolean;
-            /** Integrationid */
-            integrationId?: string | null;
-            /** Integrationname */
-            integrationName?: string | null;
-            /** Integrationslug */
-            integrationSlug: string;
-            /** Provider */
-            provider: string;
-            /** Providername */
-            providerName: string;
-            /** Action */
-            action: string;
-            /** Code */
-            code: string;
-            /** Attempt */
-            attempt: number;
-            /** Maxattempts */
-            maxAttempts: number;
-            /** Nextattemptat */
-            nextAttemptAt?: string | null;
-            /** Leaseuntil */
-            leaseUntil?: string | null;
-            /** Lasterror */
-            lastError?: string | null;
-            /** Createdat */
-            createdAt?: string | null;
-        };
     };
     responses: never;
     parameters: never;
@@ -27190,7 +27190,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["marvin__schemas__group__integration__IntegrationRetryRead"][];
+                    "application/json": components["schemas"]["IntegrationRetryRead"][];
                 };
             };
         };
@@ -27212,7 +27212,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["marvin__schemas__group__integration__IntegrationRetryRead"];
+                    "application/json": components["schemas"]["IntegrationRetryRead"];
                 };
             };
             /** @description Validation Error */
@@ -27243,7 +27243,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["marvin__schemas__group__integration__IntegrationRetryRead"];
+                    "application/json": components["schemas"]["IntegrationRetryRead"];
                 };
             };
             /** @description Validation Error */
