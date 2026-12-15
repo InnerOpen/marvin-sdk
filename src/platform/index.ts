@@ -66,8 +66,6 @@ export type {
 
   // Forms
   PlatformForm,
-  PlatformFormCreate,
-  PlatformFormUpdate,
   PlatformFormSubmission,
 } from './types';
 

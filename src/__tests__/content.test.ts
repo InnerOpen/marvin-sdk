@@ -227,13 +227,6 @@ describe('FormsModule', () => {
     module = new FormsModule(http as any)
   })
 
-  it('list calls GET /api/platform/forms', async () => {
-    http.get.mockResolvedValueOnce([])
-    const result = await module.list()
-    expect(http.get).toHaveBeenCalledWith('/api/platform/forms')
-    expect(result).toEqual([])
-  })
-
   it('getPublishedForm includes workspace slug in URL', async () => {
     http.get.mockResolvedValueOnce({ id: 'form-1', slug: 'contact' })
     await module.getPublishedForm('my-workspace', 'contact')
@@ -258,17 +251,5 @@ describe('FormsModule', () => {
       '/api/publish/my-workspace/forms/contact/submit',
       { dataJson: formData }
     )
-  })
-
-  it('get calls GET /api/platform/forms/:id', async () => {
-    await module.get('form-1')
-    expect(http.validatePathParam).toHaveBeenCalledWith('form-1', 'id')
-    expect(http.get).toHaveBeenCalledWith('/api/platform/forms/form-1')
-  })
-
-  it('create posts to /api/platform/forms with data', async () => {
-    const data = { slug: 'contact', name: 'Contact Form' }
-    await module.create(data as any)
-    expect(http.post).toHaveBeenCalledWith('/api/platform/forms', data)
   })
 })

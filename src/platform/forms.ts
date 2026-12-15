@@ -1,16 +1,12 @@
 /**
- * Forms Module - Platform API
+ * Forms Module
  *
- * CRUD operations for forms and submissions
+ * A form is a submittable entry type: fetch its definition and submit to it through the Publishing API.
+ * Submissions are entries of that type (see the entries module).
  */
 
 import { HttpClient, MarvinValidationError } from '../core';
-import type {
-  PlatformForm,
-  PlatformFormCreate,
-  PlatformFormUpdate,
-  PlatformFormSubmission,
-} from './types';
+import type { PlatformForm, PlatformFormSubmission } from './types';
 
 export class FormsModule {
   constructor(private http: HttpClient) {}
@@ -47,50 +43,6 @@ export class FormsModule {
     };
 
     Object.values(data).forEach(checkForScripts);
-  }
-
-  /**
-   * List all forms
-   */
-  async list(): Promise<PlatformForm[]> {
-    return this.http.get<PlatformForm[]>('/api/platform/forms');
-  }
-
-  /**
-   * Get a single form by ID
-   */
-  async get(id: string): Promise<PlatformForm> {
-    const validId = this.http.validatePathParam(id, 'id');
-    return this.http.get<PlatformForm>(`/api/platform/forms/${validId}`);
-  }
-
-  /**
-   * Create a new form
-   */
-  async create(data: PlatformFormCreate): Promise<PlatformForm> {
-    return this.http.post<PlatformForm>('/api/platform/forms', data);
-  }
-
-  /**
-   * Update a form
-   */
-  async update(id: string, data: PlatformFormUpdate): Promise<PlatformForm> {
-    const validId = this.http.validatePathParam(id, 'id');
-    return this.http.patch<PlatformForm>(`/api/platform/forms/${validId}`, data);
-  }
-
-  /**
-   * Delete a form
-   */
-  async delete(id: string): Promise<void> {
-    return this.http.delete(`/api/platform/forms/${id}`);
-  }
-
-  /**
-   * Get submissions for a form
-   */
-  async getSubmissions(formId: string): Promise<PlatformFormSubmission[]> {
-    return this.http.get<PlatformFormSubmission[]>(`/api/platform/forms/${formId}/submissions`);
   }
 
   /**

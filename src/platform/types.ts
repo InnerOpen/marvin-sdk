@@ -138,13 +138,7 @@ export type EventLogEntry = components['schemas']['EventLogRead'];
 export type EventLogSummary = components['schemas']['EventLogSummary'];
 
 /**
- * Forms (Platform API - full CRUD)
+ * Forms (Publishing API): a published form definition, and the answer to a submission
  */
-export type PlatformForm = components['schemas']['FormRead'];
-export type PlatformFormCreate = components['schemas']['FormCreate'];
-export type PlatformFormUpdate = components['schemas']['FormUpdate'];
-
-/**
- * Form Submissions (Platform API - read access)
- */
-export type PlatformFormSubmission = components['schemas']['FormSubmissionRead'];
+export type PlatformForm = components['schemas']['PublishedFormRead'];
+export type PlatformFormSubmission = components['schemas']['FormSubmissionResponse'];

@@ -86,12 +86,8 @@ This document analyzes which Marvin server API endpoints are covered by the Type
 | `PATCH /workspaces/{id}/members/{uid}` | `platform.workspaceMembers.update()` | ✅ |
 | `DELETE /workspaces/{id}/members/{uid}` | `platform.workspaceMembers.remove()` | ✅ |
 | **Forms** | | |
-| `GET /forms` | `platform.forms.list()` | ✅ |
-| `POST /forms` | `platform.forms.create()` | ✅ |
-| `GET /forms/{id}` | `platform.forms.get(id)` | ✅ |
-| `PATCH /forms/{id}` | `platform.forms.update(id)` | ✅ |
-| `DELETE /forms/{id}` | `platform.forms.delete(id)` | ✅ |
-| `GET /forms/{id}/submissions` | `platform.forms.getSubmissions(id)` | ✅ |
+| `GET /publish/{ws}/forms/{slug}` | `platform.forms.getPublishedForm(ws, slug)` | ✅ |
+| `POST /publish/{ws}/forms/{slug}/submit` | `platform.forms.submitForm(ws, slug, data)` | ✅ |
 | **Scheduled Tasks** | | |
 | `GET /scheduled-tasks` | `platform.scheduledTasks.list()` | ✅ |
 | `POST /scheduled-tasks` | `platform.scheduledTasks.create()` | ✅ |

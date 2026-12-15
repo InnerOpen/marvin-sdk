@@ -9337,60 +9337,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/platform/forms": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Forms */
-        get: operations["list_forms_api_platform_forms_get"];
-        put?: never;
-        /** Create Form */
-        post: operations["create_form_api_platform_forms_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/platform/forms/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Form */
-        get: operations["get_form_api_platform_forms__item_id__get"];
-        put?: never;
-        post?: never;
-        /** Delete Form */
-        delete: operations["delete_form_api_platform_forms__item_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Form */
-        patch: operations["update_form_api_platform_forms__item_id__patch"];
-        trace?: never;
-    };
-    "/api/platform/forms/{form_id}/submissions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Form Submissions */
-        get: operations["list_submissions_api_platform_forms__form_id__submissions_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/platform/workspace/export": {
         parameters: {
             query?: never;
@@ -10485,7 +10431,7 @@ export interface paths {
         };
         /**
          * Get Form Definition
-         * @description Get published form definition for rendering.
+         * @description Get a form's definition for rendering: the form is the submittable entry type with this slug.
          *
          *     **Authentication**: Requires API client token
          *     **Permissions**: read:published_entries
@@ -10510,7 +10456,7 @@ export interface paths {
         put?: never;
         /**
          * Submit Form Data
-         * @description Submit data to a published form.
+         * @description Submit data to a form: the submittable entry type with this slug.
          *
          *     **Authentication**: Requires API client token
          *     **Permissions**: write:form_submissions
@@ -17067,123 +17013,6 @@ export interface components {
             email: string;
         };
         /**
-         * FormCreate
-         * @description Schema for creating a form.
-         */
-        FormCreate: {
-            /** Name */
-            name: string;
-            /** Slug */
-            slug?: string | null;
-            /** Description */
-            description?: string | null;
-            /**
-             * Status
-             * @default draft
-             */
-            status: string;
-            /** Formschema */
-            formSchema?: {
-                [key: string]: unknown;
-            };
-            /** Settingsjson */
-            settingsJson?: {
-                [key: string]: unknown;
-            } | null;
-            /** Metadatajson */
-            metadataJson?: {
-                [key: string]: unknown;
-            } | null;
-        };
-        /**
-         * FormRead
-         * @description Schema for reading a form.
-         */
-        FormRead: {
-            /**
-             * Id
-             * Format: uuid4
-             */
-            id: string;
-            /**
-             * Groupid
-             * Format: uuid4
-             */
-            groupId: string;
-            /** Slug */
-            slug: string;
-            /** Name */
-            name: string;
-            /** Description */
-            description: string | null;
-            /** Schemajson */
-            schemaJson: {
-                [key: string]: unknown;
-            };
-            /** Settingsjson */
-            settingsJson: {
-                [key: string]: unknown;
-            } | null;
-            /** Metadatajson */
-            metadataJson: {
-                [key: string]: unknown;
-            } | null;
-            /** Status */
-            status: string;
-            /** Submissionscount */
-            submissionsCount: number;
-            /** Lastsubmissionat */
-            lastSubmissionAt: string | null;
-            /** Createdat */
-            createdAt: string | null;
-            /** Updateat */
-            updateAt: string | null;
-        };
-        /**
-         * FormSubmissionRead
-         * @description Schema for reading a form submission.
-         */
-        FormSubmissionRead: {
-            /**
-             * Id
-             * Format: uuid4
-             */
-            id: string;
-            /**
-             * Formid
-             * Format: uuid4
-             */
-            formId: string;
-            /**
-             * Groupid
-             * Format: uuid4
-             */
-            groupId: string;
-            /** Datajson */
-            dataJson: {
-                [key: string]: unknown;
-            };
-            /** Metadatajson */
-            metadataJson: {
-                [key: string]: unknown;
-            } | null;
-            /** Status */
-            status: string;
-            /** Ipaddress */
-            ipAddress: string | null;
-            /** Useragent */
-            userAgent: string | null;
-            /** Referrer */
-            referrer: string | null;
-            /**
-             * Submittedat
-             * Format: date-time
-             */
-            submittedAt: string;
-            /** Processedat */
-            processedAt: string | null;
-        };
-        /**
          * FormSubmissionResponse
          * @description Response after form submission.
          *
@@ -17198,32 +17027,6 @@ export interface components {
             submissionId?: string | null;
             /** Redirecturl */
             redirectUrl?: string | null;
-        };
-        /**
-         * FormUpdate
-         * @description Schema for updating a form.
-         */
-        FormUpdate: {
-            /** Name */
-            name?: string | null;
-            /** Slug */
-            slug?: string | null;
-            /** Description */
-            description?: string | null;
-            /** Status */
-            status?: string | null;
-            /** Formschema */
-            formSchema?: {
-                [key: string]: unknown;
-            } | null;
-            /** Settingsjson */
-            settingsJson?: {
-                [key: string]: unknown;
-            } | null;
-            /** Metadatajson */
-            metadataJson?: {
-                [key: string]: unknown;
-            } | null;
         };
         /**
          * GroupAdminUpdate
@@ -40927,192 +40730,6 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
-                };
-            };
-        };
-    };
-    list_forms_api_platform_forms_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormRead"][];
-                };
-            };
-        };
-    };
-    create_form_api_platform_forms_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FormCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_form_api_platform_forms__item_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_form_api_platform_forms__item_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    update_form_api_platform_forms__item_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FormUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_submissions_api_platform_forms__form_id__submissions_get: {
-        parameters: {
-            query?: {
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path: {
-                form_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormSubmissionRead"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

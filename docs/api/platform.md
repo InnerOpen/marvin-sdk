@@ -246,20 +246,22 @@ await platform.workspaceMembers.remove('my-workspace', userId);
 
 ## Forms
 
-### `list(workspaceSlug)`
+A form is a submittable entry type. Create and edit it with the entry types module, and read what was submitted as entries of that type.
 
-List all forms.
+### `getPublishedForm(workspaceSlug, formSlug)`
+
+Fetch a form's definition.
 
 ```typescript
-const forms = await platform.forms.list('my-workspace');
+const form = await platform.forms.getPublishedForm('my-workspace', 'contact');
 ```
 
-### `getSubmissions(workspaceSlug, formId)`
+### `submitForm(workspaceSlug, formSlug, data)`
 
-Get form submissions.
+Submit to a form.
 
 ```typescript
-const submissions = await platform.forms.getSubmissions('my-workspace', formId);
+const result = await platform.forms.submitForm('my-workspace', 'contact', data);
 ```
 
 ## Scheduled Tasks
