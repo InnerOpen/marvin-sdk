@@ -9940,8 +9940,10 @@ export interface paths {
         };
         /**
          * Overview
-         * @description The workspace Scheduled tasks page: this workspace's tasks and Marvin's own (`system`, read-only), EDITOR and above.
+         * @description The workspace Scheduled tasks page: this workspace's tasks, EDITOR and above.
          *
+         *     Marvin's own platform tasks (no workspace) are not here: they belong to no workspace, so an error on one would show
+         *     in every workspace that cannot fix it. A platform admin sees them, with runs, under Admin → Scheduled tasks.
          *     Acting on a task (switch, run now, edit, delete) stays with the ADMIN routes below.
          */
         get: operations["overview_api_platform_scheduled_tasks_overview_get"];
@@ -9962,7 +9964,7 @@ export interface paths {
         };
         /**
          * Overview History
-         * @description A run history for a task on the overview (this workspace's or Marvin's own), EDITOR and above; errors, no tracebacks.
+         * @description A run history for one of this workspace's tasks on the overview, EDITOR and above; errors, no tracebacks.
          */
         get: operations["overview_history_api_platform_scheduled_tasks_overview__task_id__history_get"];
         put?: never;
