@@ -11219,6 +11219,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/groups/app-users/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The few numbers for the workspace Dashboard's Site users panel */
+        get: operations["get_summary_api_groups_app_users_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/groups/app-users/people": {
         parameters: {
             query?: never;
@@ -13455,6 +13472,16 @@ export interface components {
              * @default 0
              */
             connectedApps: number;
+            /**
+             * Totalsiteaccounts
+             * @default 0
+             */
+            totalSiteAccounts: number;
+            /**
+             * Sitesigninworkspaces
+             * @default 0
+             */
+            siteSignInWorkspaces: number;
         };
         /**
          * AppTheme
@@ -23914,6 +23941,32 @@ export interface components {
              * @default false
              */
             error: boolean;
+        };
+        /**
+         * Summary
+         * @description The workspace Dashboard's Site users panel.
+         */
+        Summary: {
+            /** Platformenabled */
+            platformEnabled: boolean;
+            /** Signinenabled */
+            signinEnabled: boolean;
+            /** Accounts */
+            accounts: number;
+            /** Active */
+            active: number;
+            /** Signeduplast7Days */
+            signedUpLast7Days: number;
+            /** Lastsigninat */
+            lastSignInAt?: string | null;
+            /** Pendinginvites */
+            pendingInvites: number;
+            /** Locked */
+            locked: number;
+            /** Airunsthismonth */
+            aiRunsThisMonth: number;
+            /** Aicostthismonthusd */
+            aiCostThisMonthUsd: number;
         };
         /**
          * SystemEmailRead
@@ -45800,6 +45853,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Overview"];
+                };
+            };
+        };
+    };
+    get_summary_api_groups_app_users_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Summary"];
                 };
             };
         };
