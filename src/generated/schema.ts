@@ -4562,6 +4562,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/platform-policy/site-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Site users policy */
+        get: operations["get_site_users_api_admin_platform_policy_site_users_get"];
+        /** Set the site users policy */
+        put: operations["put_site_users_api_admin_platform_policy_site_users_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/system-playbooks": {
         parameters: {
             query?: never;
@@ -10501,6 +10519,893 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/app-users/{workspace_slug}/about": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The site's name, for a sign-in page (404 when this site has sign-in off) */
+        get: operations["about_api_app_users__workspace_slug__about_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/accept-invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create an account from an emailed invitation */
+        post: operations["accept_invite_api_app_users__workspace_slug__accept_invite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign in to the site */
+        post: operations["sign_in_api_app_users__workspace_slug__sign_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/sign-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End this sign-in */
+        post: operations["sign_out_api_app_users__workspace_slug__sign_out_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Swap this sign-in for a fresh one */
+        post: operations["refresh_api_app_users__workspace_slug__refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is signed in */
+        get: operations["me_api_app_users__workspace_slug__me_get"];
+        put?: never;
+        post?: never;
+        /** Delete my account and everything I own */
+        delete: operations["delete_me_api_app_users__workspace_slug__me_delete"];
+        options?: never;
+        head?: never;
+        /** Change my name */
+        patch: operations["update_me_api_app_users__workspace_slug__me_patch"];
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change my password, given the current one; my other sign-ins end */
+        post: operations["change_my_password_api_app_users__workspace_slug__me_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/handoff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Where to send me so the site's own server can take over my sign-in (the hosted pages only) */
+        post: operations["handoff_api_app_users__workspace_slug__handoff_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/exchange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Spend the one-time code a visitor came back with for a sign-in of the site's own (the site's server only) */
+        post: operations["exchange_api_app_users__workspace_slug__exchange_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email a password reset link */
+        post: operations["forgot_password_api_app_users__workspace_slug__forgot_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Choose a new password from an emailed link */
+        post: operations["reset_password_api_app_users__workspace_slug__reset_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My files */
+        get: operations["list_my_files_api_app_users__workspace_slug__my_files_get"];
+        put?: never;
+        /**
+         * Upload a private file for a kind of record
+         * @description The body is not read until the person, the record type and the size are known: who is signed in and what this kind of record accepts
+         *     are decided first, and a request that does not state its length, or states too much, is refused before anything is written. (A route
+         *     that declared the file as a parameter would have its whole body parsed to disk before any of this ran.)
+         */
+        post: operations["upload_my_file_api_app_users__workspace_slug__my_files_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What this site's administrators can see of what I save */
+        get: operations["my_privacy_api_app_users__workspace_slug__my_privacy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Everything I have saved here, as one document */
+        get: operations["export_my_data_api_app_users__workspace_slug__my_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/files/{file_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download one of my files */
+        get: operations["download_my_file_api_app_users__workspace_slug__my_files__file_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete one of my files that no record uses */
+        delete: operations["delete_my_file_api_app_users__workspace_slug__my_files__file_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My records of one type */
+        get: operations["list_my_records_api_app_users__workspace_slug__my_records_get"];
+        put?: never;
+        /** Save a record */
+        post: operations["create_my_record_api_app_users__workspace_slug__my_records_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/records/{record_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of my records */
+        get: operations["get_my_record_api_app_users__workspace_slug__my_records__record_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete one of my records */
+        delete: operations["delete_my_record_api_app_users__workspace_slug__my_records__record_id__delete"];
+        options?: never;
+        head?: never;
+        /** Change fields of one of my records */
+        patch: operations["patch_my_record_api_app_users__workspace_slug__my_records__record_id__patch"];
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/{route}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My records, under the type's own route */
+        get: operations["list_by_route_api_app_users__workspace_slug__my__route__get"];
+        put?: never;
+        /** Save a record under the type's own route */
+        post: operations["create_by_route_api_app_users__workspace_slug__my__route__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/my/{route}/{record_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of my records, under the type's own route */
+        get: operations["get_by_route_api_app_users__workspace_slug__my__route___record_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete one, under the type's own route */
+        delete: operations["delete_by_route_api_app_users__workspace_slug__my__route___record_id__delete"];
+        options?: never;
+        head?: never;
+        /** Change fields, under the type's own route */
+        patch: operations["patch_by_route_api_app_users__workspace_slug__my__route___record_id__patch"];
+        trace?: never;
+    };
+    "/api/app-users/{workspace_slug}/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A member brings their old site account's records across */
+        post: operations["claim_site_account_api_app_users__workspace_slug__claim_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/about": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The site's name, for a sign-in page (404 when this site has sign-in off) */
+        get: operations["about_api_app_users_hosted__workspace_slug__about_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/accept-invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create an account from an emailed invitation */
+        post: operations["accept_invite_api_app_users_hosted__workspace_slug__accept_invite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign in to the site */
+        post: operations["sign_in_api_app_users_hosted__workspace_slug__sign_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/sign-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End this sign-in */
+        post: operations["sign_out_api_app_users_hosted__workspace_slug__sign_out_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is signed in */
+        get: operations["me_api_app_users_hosted__workspace_slug__me_get"];
+        put?: never;
+        post?: never;
+        /** Delete my account and everything I own */
+        delete: operations["delete_me_api_app_users_hosted__workspace_slug__me_delete"];
+        options?: never;
+        head?: never;
+        /** Change my name */
+        patch: operations["update_me_api_app_users_hosted__workspace_slug__me_patch"];
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change my password, given the current one; my other sign-ins end */
+        post: operations["change_my_password_api_app_users_hosted__workspace_slug__me_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/handoff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Where to send me so the site's own server can take over my sign-in (the hosted pages only) */
+        post: operations["handoff_api_app_users_hosted__workspace_slug__handoff_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email a password reset link */
+        post: operations["forgot_password_api_app_users_hosted__workspace_slug__forgot_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Choose a new password from an emailed link */
+        post: operations["reset_password_api_app_users_hosted__workspace_slug__reset_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/my/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What this site's administrators can see of what I save */
+        get: operations["my_privacy_api_app_users_hosted__workspace_slug__my_privacy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app-users-hosted/{workspace_slug}/my/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Everything I have saved here, as one document */
+        get: operations["export_my_data_api_app_users_hosted__workspace_slug__my_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Site sign-in settings */
+        get: operations["get_settings_api_groups_app_users_settings_get"];
+        /** Turn site sign-in on or off, and set the site address */
+        put: operations["put_settings_api_groups_app_users_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitations not yet accepted */
+        get: operations["list_invites_api_groups_app_users_invites_get"];
+        put?: never;
+        /** Email an invitation to the site */
+        post: operations["create_invite_api_groups_app_users_invites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Accounts on this site (no contents) */
+        get: operations["list_accounts_api_groups_app_users_accounts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts/{account_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an account and everything it owns, without opening any of it */
+        delete: operations["delete_account_api_groups_app_users_accounts__account_id__delete"];
+        options?: never;
+        head?: never;
+        /** Disable or re-enable an account */
+        patch: operations["patch_account_api_groups_app_users_accounts__account_id__patch"];
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts/{account_id}/inventory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What an account has saved: counts, sizes and dates, never the data */
+        get: operations["account_inventory_api_groups_app_users_accounts__account_id__inventory_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts/{account_id}/promote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give a site account a role in the workspace, keeping everything it saved */
+        post: operations["promote_account_api_groups_app_users_accounts__account_id__promote_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/members/{user_id}/to-account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn a member into a site account, keeping everything they saved */
+        post: operations["member_to_account_api_groups_app_users_members__user_id__to_account_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/former-members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People who left the workspace but still have saved data here: counts only */
+        get: operations["list_former_members_api_groups_app_users_former_members_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/former-members/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete what a former member left here, without opening it */
+        delete: operations["delete_former_member_api_groups_app_users_former_members__user_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The Site users page: the switch, the people in numbers, the storage and its backup limit */
+        get: operations["get_overview_api_groups_app_users_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One page of the site's accounts, searched by name or email, in an order */
+        get: operations["list_people_api_groups_app_users_people_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/members-on-site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Workspace members who have used the site with their own login */
+        get: operations["list_members_on_site_api_groups_app_users_members_on_site_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/locked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Emails refused right now after too many wrong passwords, and until when */
+        get: operations["list_locked_api_groups_app_users_locked_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End a lockout on one email now */
+        post: operations["unlock_email_api_groups_app_users_unlock_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/invites/{invite_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Withdraw an invitation */
+        delete: operations["revoke_invite_api_groups_app_users_invites__invite_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts/{account_id}/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Sign an account out everywhere */
+        delete: operations["sign_out_account_api_groups_app_users_accounts__account_id__sessions_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts/{account_id}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What an account has saved, by kind: counts, space and display names where the package allows them */
+        get: operations["account_records_api_groups_app_users_accounts__account_id__records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/members/{user_id}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a workspace member has saved on the site, by kind (same view as for accounts) */
+        get: operations["member_records_api_groups_app_users_members__user_id__records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What each site person cost this month (AI and integration runs done for them) */
+        get: operations["get_usage_api_groups_app_users_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/usage.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same, as a spreadsheet file */
+        get: operations["get_usage_csv_api_groups_app_users_usage_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -11549,6 +12454,71 @@ export interface components {
             /** Createdat */
             createdAt?: string | null;
         };
+        /** AcceptInvite */
+        AcceptInvite: {
+            /** Token */
+            token: string;
+            /** Password */
+            password: string;
+            /** Fullname */
+            fullName?: string | null;
+        };
+        /** AccountDetail */
+        AccountDetail: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Fullname */
+            fullName?: string | null;
+            /** Status */
+            status: string;
+            /** Emailverifiedat */
+            emailVerifiedAt?: string | null;
+            /** Createdat */
+            createdAt?: string | null;
+            /** Lastsigninat */
+            lastSignInAt?: string | null;
+            /** Lockeduntil */
+            lockedUntil?: string | null;
+            /** Opensignins */
+            openSignIns: number;
+            /** Records */
+            records: number;
+            /** Files */
+            files: number;
+            /** Bytes */
+            bytes: number;
+            /**
+             * Airunsthismonth
+             * @default 0
+             */
+            aiRunsThisMonth: number;
+            /**
+             * Aicostthismonthusd
+             * @default 0
+             */
+            aiCostThisMonthUsd: number;
+        };
+        /** AccountInventory */
+        AccountInventory: {
+            /** Records */
+            records: components["schemas"]["InventoryLine"][];
+            files: components["schemas"]["FileTotals"];
+        };
+        /**
+         * AccountPage
+         * @description One page of the site's accounts; `total` counts every match, not just this page.
+         */
+        AccountPage: {
+            /** Items */
+            items: components["schemas"]["AccountDetail"][];
+            /** Total */
+            total: number;
+        };
         /**
          * AdminAboutInfo
          * @description Schema for detailed application information, extending `AppInfo` with
@@ -12212,6 +13182,17 @@ export interface components {
             bubbleLines?: components["schemas"]["BubbleLines"] | null;
             mood?: components["schemas"]["MoodSettings"] | null;
         };
+        /** AiThisMonth */
+        AiThisMonth: {
+            /** Runs */
+            runs: number;
+            /** Costusd */
+            costUsd: number;
+            /** Capusd */
+            capUsd?: number | null;
+            /** Peopleovercap */
+            peopleOverCap: number;
+        };
         /** AlertActionInput */
         AlertActionInput: {
             /** Key */
@@ -12299,6 +13280,48 @@ export interface components {
             channel: string;
         };
         /**
+         * AppAbout
+         * @description What a sign-in page may say about the site it is for.
+         */
+        AppAbout: {
+            /** Name */
+            name: string;
+            /** Siteurl */
+            siteUrl?: string | null;
+        };
+        /** AppAccountRead */
+        AppAccountRead: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Fullname */
+            fullName?: string | null;
+            /** Status */
+            status: string;
+            /** Emailverifiedat */
+            emailVerifiedAt?: string | null;
+            /** Lastsigninat */
+            lastSignInAt?: string | null;
+            /** Createdat */
+            createdAt?: string | null;
+        };
+        /** AppAccountStatus */
+        AppAccountStatus: {
+            /** Status */
+            status: string;
+        };
+        /** AppChangePassword */
+        AppChangePassword: {
+            /** Currentpassword */
+            currentPassword: string;
+            /** Newpassword */
+            newPassword: string;
+        };
+        /**
          * AppInfo
          * @description Schema for general, publicly accessible application information.
          */
@@ -12307,6 +13330,57 @@ export interface components {
             production: boolean;
             /** Version */
             version: string;
+        };
+        /** AppMe */
+        AppMe: {
+            /** Kind */
+            kind: string;
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Fullname */
+            fullName?: string | null;
+            /** Role */
+            role?: string | null;
+            /**
+             * Workspaceid
+             * Format: uuid4
+             */
+            workspaceId: string;
+            /**
+             * Expiresat
+             * Format: date-time
+             */
+            expiresAt: string;
+        };
+        /** AppSettingsRead */
+        AppSettingsRead: {
+            /** Signinenabled */
+            signinEnabled: boolean;
+            /**
+             * Platformenabled
+             * @default true
+             */
+            platformEnabled: boolean;
+            /** Registrationmode */
+            registrationMode: string;
+            /** Siteurl */
+            siteUrl?: string | null;
+            /** Personmonthusd */
+            personMonthUsd?: number | null;
+        };
+        /** AppSettingsUpdate */
+        AppSettingsUpdate: {
+            /** Signinenabled */
+            signinEnabled?: boolean | null;
+            /** Siteurl */
+            siteUrl?: string | null;
+            /** Personmonthusd */
+            personMonthUsd?: number | null;
         };
         /**
          * AppStatistics
@@ -12458,6 +13532,14 @@ export interface components {
             darkWarning: string;
             /** Darkerror */
             darkError: string;
+        };
+        /**
+         * AppUpdateProfile
+         * @description What a person may change about their own account. Empty clears the name.
+         */
+        AppUpdateProfile: {
+            /** Fullname */
+            fullName?: string | null;
         };
         /**
          * ApplyPresetRequest
@@ -14255,7 +15337,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "collection" | "entry_type" | "entry_fields" | "scheduled_task" | "event_subscription" | "incoming_webhook" | "workflow" | "playbook" | "wizard" | "view";
+            kind: "collection" | "entry_type" | "entry_fields" | "scheduled_task" | "event_subscription" | "incoming_webhook" | "workflow" | "playbook" | "wizard" | "view" | "record_type";
             /** Created */
             created: boolean;
             /**
@@ -14325,7 +15407,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "collection" | "entry_type" | "entry_fields" | "scheduled_task" | "event_subscription" | "incoming_webhook" | "workflow" | "playbook" | "wizard" | "view";
+            kind: "collection" | "entry_type" | "entry_fields" | "scheduled_task" | "event_subscription" | "incoming_webhook" | "workflow" | "playbook" | "wizard" | "view" | "record_type";
             /** Slug */
             slug: string;
             /** Name */
@@ -14854,6 +15936,16 @@ export interface components {
             baseUrlSet: boolean;
             /** Isuptodate */
             isUpToDate: boolean;
+        };
+        /** ClaimRequest */
+        ClaimRequest: {
+            /** Password */
+            password: string;
+        };
+        /** ClaimResult */
+        ClaimResult: {
+            /** Recordsmoved */
+            recordsMoved: number;
         };
         /**
          * CleanupTaskRead
@@ -15427,6 +16519,11 @@ export interface components {
             email: string;
             /** Token */
             token: string;
+        };
+        /** EmailOnly */
+        EmailOnly: {
+            /** Email */
+            email: string;
         };
         /**
          * EmailReady
@@ -17027,6 +18124,13 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** ExchangeRequest */
+        ExchangeRequest: {
+            /** Code */
+            code: string;
+            /** Redirecturi */
+            redirectUri: string;
+        };
         /**
          * ExecutionRetryRead
          * @description A failed integration step's retry chain — pending, parked (waiting for the connection), or done.
@@ -17086,6 +18190,58 @@ export interface components {
             /** Managepath */
             managePath?: string | null;
         };
+        /** FileList */
+        FileList: {
+            /** Items */
+            items: components["schemas"]["FileListItem"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /** FileListItem */
+        FileListItem: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Contenttype */
+            contentType: string;
+            /** Sizebytes */
+            sizeBytes: number;
+            /** Attached */
+            attached: boolean;
+            /** Createdat */
+            createdAt?: string | null;
+        };
+        /** FileRead */
+        FileRead: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Contenttype */
+            contentType: string;
+            /** Sizebytes */
+            sizeBytes: number;
+            /** Sha256 */
+            sha256: string;
+        };
+        /** FileTotals */
+        FileTotals: {
+            /** Count */
+            count: number;
+            /** Bytes */
+            bytes: number;
+        };
         /**
          * FootprintFieldChange
          * @description An entry type the integration's field blueprints changed.
@@ -17137,6 +18293,19 @@ export interface components {
             submissionId?: string | null;
             /** Redirecturl */
             redirectUrl?: string | null;
+        };
+        /** FormerMember */
+        FormerMember: {
+            /**
+             * Userid
+             * Format: uuid4
+             */
+            userId: string;
+            /** Email */
+            email?: string | null;
+            /** Records */
+            records: number;
+            files: components["schemas"]["FileTotals"];
         };
         /**
          * GroupAdminUpdate
@@ -17428,6 +18597,21 @@ export interface components {
             outcome: string;
             /** Retrystatus */
             retryStatus?: string | null;
+        };
+        /** HandoffLocation */
+        HandoffLocation: {
+            /** Location */
+            location: string;
+        };
+        /**
+         * HandoffRequest
+         * @description Ask where to send a signed-in visitor so the site can take their sign-in over. `state` is the site's own, handed back untouched.
+         */
+        HandoffRequest: {
+            /** Redirecturi */
+            redirectUri: string;
+            /** State */
+            state?: string | null;
         };
         /**
          * HealthCheck
@@ -18154,6 +19338,24 @@ export interface components {
             /** Credential */
             credential?: string | null;
         };
+        /** InventoryLine */
+        InventoryLine: {
+            /** Recordtype */
+            recordType: string;
+            /** Count */
+            count: number;
+            /** Bytes */
+            bytes: number;
+            /** Firstsaved */
+            firstSaved?: string | null;
+            /** Lastchanged */
+            lastChanged?: string | null;
+        };
+        /** InviteCreate */
+        InviteCreate: {
+            /** Email */
+            email: string;
+        };
         /**
          * InviteTokenCreate
          * @description Schema for creating a new group invitation token.
@@ -18214,6 +19416,18 @@ export interface components {
             token: string;
             /** Createdat */
             createdAt?: string | null;
+        };
+        /** LockedEmail */
+        LockedEmail: {
+            /** Email */
+            email: string;
+            /**
+             * Lockeduntil
+             * Format: date-time
+             */
+            lockedUntil: string;
+            /** Hasaccount */
+            hasAccount: boolean;
         };
         /**
          * LoginInfo
@@ -18487,6 +19701,24 @@ export interface components {
             enabled?: boolean | null;
             /** Allowedtools */
             allowedTools?: string[] | null;
+        };
+        /** MemberOnSite */
+        MemberOnSite: {
+            /**
+             * Userid
+             * Format: uuid4
+             */
+            userId: string;
+            /** Email */
+            email?: string | null;
+            /** Role */
+            role?: string | null;
+            /** Lastusedat */
+            lastUsedAt?: string | null;
+            /** Firstseenat */
+            firstSeenAt?: string | null;
+            /** Opensignins */
+            openSignIns: number;
         };
         /** MetricObservationList */
         MetricObservationList: {
@@ -18800,6 +20032,33 @@ export interface components {
          * @enum {string}
          */
         OrderDirection: "asc" | "desc";
+        /** Overview */
+        Overview: {
+            /** Signinenabled */
+            signinEnabled: boolean;
+            /**
+             * Platformenabled
+             * @default true
+             */
+            platformEnabled: boolean;
+            /** Registrationmode */
+            registrationMode: string;
+            /** Siteurl */
+            siteUrl?: string | null;
+            /** Hostedsigninurl */
+            hostedSignInUrl: string;
+            /** Personmonthusd */
+            personMonthUsd?: number | null;
+            aiThisMonth: components["schemas"]["AiThisMonth"];
+            /** Clientswithsignin */
+            clientsWithSignin: string[];
+            people: components["schemas"]["PeopleNumbers"];
+            storage: components["schemas"]["StorageSummary"];
+            /** Recordtypes */
+            recordTypes: components["schemas"]["RecordTypeLine"][];
+            /** Memberswithrole */
+            membersWithRole: number;
+        };
         /** PackageEnableResult */
         PackageEnableResult: {
             /** Switchedon */
@@ -19023,6 +20282,65 @@ export interface components {
             email: string;
             /** Token */
             token: string;
+        };
+        /** PendingInvite */
+        PendingInvite: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Createdat */
+            createdAt?: string | null;
+            /**
+             * Expiresat
+             * Format: date-time
+             */
+            expiresAt: string;
+            /** Invitedby */
+            invitedBy?: string | null;
+        };
+        /** PeopleNumbers */
+        PeopleNumbers: {
+            /** Accounts */
+            accounts: number;
+            /** Active */
+            active: number;
+            /** Disabled */
+            disabled: number;
+            /** Locked */
+            locked: number;
+            /** Signeduplast7Days */
+            signedUpLast7Days: number;
+            /** Lastsignupat */
+            lastSignUpAt?: string | null;
+            /** Lastsigninat */
+            lastSignInAt?: string | null;
+            /** Lastmembersigninat */
+            lastMemberSignInAt?: string | null;
+            /** Opensignins */
+            openSignIns: number;
+            /** Pendinginvites */
+            pendingInvites: number;
+            /** Membersusingsite */
+            membersUsingSite: number;
+        };
+        /** PersonRecordsOfType */
+        PersonRecordsOfType: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Count */
+            count: number;
+            /** Bytes */
+            bytes: number;
+            /** Admincansee */
+            adminCanSee: string[];
+            /** Items */
+            items: components["schemas"]["RecordLabel"][];
         };
         /**
          * PicturePreset
@@ -19845,6 +21163,22 @@ export interface components {
              */
             category: "necessary" | "preferences" | "analytics" | "marketing";
         };
+        /** PrivacyLine */
+        PrivacyLine: {
+            /** Type */
+            type: string;
+            /** Name */
+            name: string;
+            /** Workspaceadminscansee */
+            workspaceAdminsCanSee: string[];
+            /** Note */
+            note: string;
+            /**
+             * Count
+             * @default 0
+             */
+            count: number;
+        };
         /**
          * PrivacyProcessor
          * @description A third party that handles visitor data on the site's behalf (analytics, email, hosting...).
@@ -19864,6 +21198,11 @@ export interface components {
             dpaUrl?: string | null;
             /** Privacyurl */
             privacyUrl?: string | null;
+        };
+        /** PromoteRequest */
+        PromoteRequest: {
+            /** Role */
+            role: string;
         };
         /**
          * ProviderActionInfo
@@ -20634,6 +21973,100 @@ export interface components {
          * @enum {string}
          */
         RecipientType: "event_field" | "admins" | "specific";
+        /** RecordCreate */
+        RecordCreate: {
+            /** Type */
+            type: string;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+        };
+        /** RecordIn */
+        RecordIn: {
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+        };
+        /** RecordLabel */
+        RecordLabel: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Label */
+            label?: string | null;
+            /** Createdat */
+            createdAt?: string | null;
+            /** Updatedat */
+            updatedAt?: string | null;
+            /** Bytes */
+            bytes: number;
+            /** Files */
+            files: number;
+            /** Filebytes */
+            fileBytes: number;
+        };
+        /** RecordList */
+        RecordList: {
+            /** Items */
+            items: components["schemas"]["RecordRead"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /** RecordRead */
+        RecordRead: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Type */
+            type: string;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            /** Createdat */
+            createdAt?: string | null;
+            /** Updateat */
+            updateAt?: string | null;
+        };
+        /** RecordTypeLine */
+        RecordTypeLine: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Route */
+            route: string;
+            /** Sourcepackage */
+            sourcePackage?: string | null;
+            /** Records */
+            records: number;
+            /** Recordbytes */
+            recordBytes: number;
+            /** Files */
+            files: number;
+            /** Filebytes */
+            fileBytes: number;
+            /** People */
+            people: number;
+            /** Admincansee */
+            adminCanSee: string[];
+            /** Acceptsfiles */
+            acceptsFiles: boolean;
+            /** Limits */
+            limits: {
+                [key: string]: unknown;
+            };
+        };
         /** RemoteMcpRead */
         RemoteMcpRead: {
             /** Enabled */
@@ -20711,6 +22144,13 @@ export interface components {
             password: string;
             /** Passwordconfirm */
             passwordConfirm: string;
+        };
+        /** ResetPasswordRequest */
+        ResetPasswordRequest: {
+            /** Token */
+            token: string;
+            /** Password */
+            password: string;
         };
         /** ResolveEmbedRequest */
         ResolveEmbedRequest: {
@@ -21302,6 +22742,17 @@ export interface components {
             /** Value */
             value?: unknown;
         };
+        /** SessionOut */
+        SessionOut: {
+            /** Sessiontoken */
+            sessionToken: string;
+            /**
+             * Expiresat
+             * Format: date-time
+             */
+            expiresAt: string;
+            me: components["schemas"]["AppMe"];
+        };
         /** SignInRead */
         SignInRead: {
             /** Userid */
@@ -21315,6 +22766,13 @@ export interface components {
              * Format: date-time
              */
             at: string;
+        };
+        /** SignInRequest */
+        SignInRequest: {
+            /** Email */
+            email: string;
+            /** Password */
+            password: string;
         };
         /**
          * SiteBuildStatus
@@ -21682,6 +23140,33 @@ export interface components {
             pinterest?: string | null;
             /** Yandex */
             yandex?: string | null;
+        };
+        /** SiteUsersRead */
+        SiteUsersRead: {
+            /** Enabled */
+            enabled: boolean;
+            /** Enableddefault */
+            enabledDefault: boolean;
+            /** Hostedpages */
+            hostedPages: boolean;
+            /** Hostedpagesdefault */
+            hostedPagesDefault: boolean;
+            /** Fields */
+            fields: components["schemas"]["SecuritySettingRead"][];
+        };
+        /** SiteUsersUpdate */
+        SiteUsersUpdate: {
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Hostedpages */
+            hostedPages?: boolean | null;
+            /**
+             * Values
+             * @default {}
+             */
+            values: {
+                [key: string]: number | null;
+            };
         };
         /**
          * SmartRulesPreview
@@ -22304,6 +23789,25 @@ export interface components {
         StorageSettingsUpdate: {
             /** Uploadprovider */
             uploadProvider?: string | null;
+        };
+        /** StorageSummary */
+        StorageSummary: {
+            /** Records */
+            records: number;
+            /** Recordbytes */
+            recordBytes: number;
+            /** Files */
+            files: number;
+            /** Filebytes */
+            fileBytes: number;
+            /** Fileslocation */
+            filesLocation: string;
+            /** Inmarvinbackups */
+            inMarvinBackups: {
+                [key: string]: boolean;
+            };
+            /** Note */
+            note: string;
         };
         /**
          * StorageWorkspaceSettings
@@ -23009,6 +24513,41 @@ export interface components {
             metadataJson?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /** UsageLine */
+        UsageLine: {
+            /**
+             * Accountid
+             * Format: uuid4
+             */
+            accountId: string;
+            /** Email */
+            email?: string | null;
+            /** Runs */
+            runs: number;
+            /** Tokens */
+            tokens: number;
+            /** Costusd */
+            costUsd: number;
+            /** Unpricedruns */
+            unpricedRuns: number;
+            /** Capusd */
+            capUsd?: number | null;
+            /** Overcap */
+            overCap: boolean;
+        };
+        /** UsageReport */
+        UsageReport: {
+            /** Month */
+            month: string;
+            /** Capusd */
+            capUsd?: number | null;
+            /** Totalcostusd */
+            totalCostUsd: number;
+            /** Totalruns */
+            totalRuns: number;
+            /** People */
+            people: components["schemas"]["UsageLine"][];
         };
         /**
          * UserAdminUpdate
@@ -32232,6 +33771,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RemoteMcpRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_site_users_api_admin_platform_policy_site_users_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteUsersRead"];
+                };
+            };
+        };
+    };
+    put_site_users_api_admin_platform_policy_site_users_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SiteUsersUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteUsersRead"];
                 };
             };
             /** @description Validation Error */
@@ -42387,6 +43979,2166 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FormSubmissionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    about_api_app_users__workspace_slug__about_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppAbout"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_invite_api_app_users__workspace_slug__accept_invite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptInvite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sign_in_api_app_users__workspace_slug__sign_in_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignInRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sign_out_api_app_users__workspace_slug__sign_out_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_api_app_users__workspace_slug__refresh_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_api_app_users__workspace_slug__me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_me_api_app_users__workspace_slug__me_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_me_api_app_users__workspace_slug__me_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppUpdateProfile"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_my_password_api_app_users__workspace_slug__me_password_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppChangePassword"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    handoff_api_app_users__workspace_slug__handoff_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HandoffRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoffLocation"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    exchange_api_app_users__workspace_slug__exchange_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExchangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    forgot_password_api_app_users__workspace_slug__forgot_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailOnly"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_password_api_app_users__workspace_slug__reset_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_my_files_api_app_users__workspace_slug__my_files_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_my_file_api_app_users__workspace_slug__my_files_post: {
+        parameters: {
+            query: {
+                type: string;
+            };
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_privacy_api_app_users__workspace_slug__my_privacy_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyLine"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_my_data_api_app_users__workspace_slug__my_export_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_my_file_api_app_users__workspace_slug__my_files__file_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                file_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_my_file_api_app_users__workspace_slug__my_files__file_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                file_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_my_records_api_app_users__workspace_slug__my_records_get: {
+        parameters: {
+            query: {
+                type: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_my_record_api_app_users__workspace_slug__my_records_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_record_api_app_users__workspace_slug__my_records__record_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                record_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_my_record_api_app_users__workspace_slug__my_records__record_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                record_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_my_record_api_app_users__workspace_slug__my_records__record_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                record_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_by_route_api_app_users__workspace_slug__my__route__get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                route: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_by_route_api_app_users__workspace_slug__my__route__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                route: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_by_route_api_app_users__workspace_slug__my__route___record_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                route: string;
+                record_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_by_route_api_app_users__workspace_slug__my__route___record_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                route: string;
+                record_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_by_route_api_app_users__workspace_slug__my__route___record_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                route: string;
+                record_id: string;
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    claim_site_account_api_app_users__workspace_slug__claim_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    about_api_app_users_hosted__workspace_slug__about_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppAbout"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_invite_api_app_users_hosted__workspace_slug__accept_invite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptInvite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sign_in_api_app_users_hosted__workspace_slug__sign_in_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignInRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sign_out_api_app_users_hosted__workspace_slug__sign_out_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_api_app_users_hosted__workspace_slug__me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_me_api_app_users_hosted__workspace_slug__me_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_me_api_app_users_hosted__workspace_slug__me_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppUpdateProfile"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMe"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_my_password_api_app_users_hosted__workspace_slug__me_password_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppChangePassword"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    handoff_api_app_users_hosted__workspace_slug__handoff_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HandoffRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoffLocation"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    forgot_password_api_app_users_hosted__workspace_slug__forgot_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailOnly"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_password_api_app_users_hosted__workspace_slug__reset_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_privacy_api_app_users_hosted__workspace_slug__my_privacy_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyLine"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_my_data_api_app_users_hosted__workspace_slug__my_export_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_settings_api_groups_app_users_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppSettingsRead"];
+                };
+            };
+        };
+    };
+    put_settings_api_groups_app_users_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppSettingsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppSettingsRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_invites_api_groups_app_users_invites_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PendingInvite"][];
+                };
+            };
+        };
+    };
+    create_invite_api_groups_app_users_invites_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_accounts_api_groups_app_users_accounts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppAccountRead"][];
+                };
+            };
+        };
+    };
+    delete_account_api_groups_app_users_accounts__account_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_account_api_groups_app_users_accounts__account_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppAccountStatus"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppAccountRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    account_inventory_api_groups_app_users_accounts__account_id__inventory_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountInventory"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    promote_account_api_groups_app_users_accounts__account_id__promote_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoteRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    member_to_account_api_groups_app_users_members__user_id__to_account_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_former_members_api_groups_app_users_former_members_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormerMember"][];
+                };
+            };
+        };
+    };
+    delete_former_member_api_groups_app_users_former_members__user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_overview_api_groups_app_users_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+        };
+    };
+    list_people_api_groups_app_users_people_get: {
+        parameters: {
+            query?: {
+                /** @description Part of a name or email */
+                q?: string | null;
+                sort?: "newest" | "oldest" | "name" | "signin";
+                /** @description active, disabled, locked right now, or never signed in */
+                status?: ("active" | "disabled" | "locked" | "never") | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_members_on_site_api_groups_app_users_members_on_site_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberOnSite"][];
+                };
+            };
+        };
+    };
+    list_locked_api_groups_app_users_locked_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LockedEmail"][];
+                };
+            };
+        };
+    };
+    unlock_email_api_groups_app_users_unlock_post: {
+        parameters: {
+            query: {
+                email: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_invite_api_groups_app_users_invites__invite_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invite_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sign_out_account_api_groups_app_users_accounts__account_id__sessions_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    account_records_api_groups_app_users_accounts__account_id__records_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonRecordsOfType"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    member_records_api_groups_app_users_members__user_id__records_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonRecordsOfType"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_usage_api_groups_app_users_usage_get: {
+        parameters: {
+            query?: {
+                month?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_usage_csv_api_groups_app_users_usage_csv_get: {
+        parameters: {
+            query?: {
+                month?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
