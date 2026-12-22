@@ -10640,23 +10640,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/app-users/{workspace_slug}/handoff": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Where to send me so the site's own server can take over my sign-in (the hosted pages only) */
-        post: operations["handoff_api_app_users__workspace_slug__handoff_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/app-users/{workspace_slug}/exchange": {
         parameters: {
             query?: never;
@@ -44286,43 +44269,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SuccessResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    handoff_api_app_users__workspace_slug__handoff_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-App-Session"?: string | null;
-            };
-            path: {
-                workspace_slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["HandoffRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HandoffLocation"];
                 };
             };
             /** @description Validation Error */
