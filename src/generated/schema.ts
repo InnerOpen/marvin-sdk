@@ -11082,6 +11082,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/groups/app-users/invites/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email invitations to several people at once (at most 50) */
+        post: operations["create_invites_api_groups_app_users_invites_bulk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/groups/app-users/accounts": {
         parameters: {
             query?: never;
@@ -11093,6 +11110,23 @@ export interface paths {
         get: operations["list_accounts_api_groups_app_users_accounts_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/app-users/accounts/{account_id}/send-reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email a password reset link to a site account's own address */
+        post: operations["send_account_reset_api_groups_app_users_accounts__account_id__send_reset_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -13314,6 +13348,32 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** AppBulkInviteCreate */
+        AppBulkInviteCreate: {
+            /** Emails */
+            emails: string[];
+        };
+        /** AppBulkInviteOut */
+        AppBulkInviteOut: {
+            /** Results */
+            results: components["schemas"]["AppBulkInviteResult"][];
+            /** Sent */
+            sent: number;
+            /** Problems */
+            problems: number;
+        };
+        /** AppBulkInviteResult */
+        AppBulkInviteResult: {
+            /** Email */
+            email: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "sent" | "not_sent" | "member" | "exists" | "invalid";
+            /** Link */
+            link?: string | null;
+        };
         /** AppChangePassword */
         AppChangePassword: {
             /** Currentpassword */
@@ -13330,6 +13390,18 @@ export interface components {
             production: boolean;
             /** Version */
             version: string;
+        };
+        /** AppInviteOut */
+        AppInviteOut: {
+            /** Message */
+            message: string;
+            /**
+             * Error
+             * @default false
+             */
+            error: boolean;
+            /** Link */
+            link?: string | null;
         };
         /** AppMe */
         AppMe: {
@@ -45589,7 +45661,40 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SuccessResponse"];
+                    "application/json": components["schemas"]["AppInviteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_invites_api_groups_app_users_invites_bulk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppBulkInviteCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppBulkInviteOut"];
                 };
             };
             /** @description Validation Error */
@@ -45619,6 +45724,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AppAccountRead"][];
+                };
+            };
+        };
+    };
+    send_account_reset_api_groups_app_users_accounts__account_id__send_reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppInviteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
