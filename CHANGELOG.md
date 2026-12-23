@@ -1,3 +1,10 @@
+# [8.1.0](https://github.com/InnerOpen/marvin-sdk/compare/v8.0.0...v8.1.0) (2026-12-23)
+
+
+### Features
+
+* **types:** site users, the kinds a site lets a person keep (GET /my/types) ([#52](https://github.com/InnerOpen/marvin-sdk/issues/52)) ([99c3cf3](https://github.com/InnerOpen/marvin-sdk/commit/99c3cf338aaf7b42eef63625ada32a6a26e77427))
+
 # [8.0.0](https://github.com/InnerOpen/marvin-sdk/compare/v7.20.0...v8.0.0) (2026-12-15)
 
 
