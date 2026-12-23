@@ -10714,6 +10714,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/app-users/{workspace_slug}/my/types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What this site lets me keep: each kind, where it lives and what it holds */
+        get: operations["my_types_api_app_users__workspace_slug__my_types_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app-users/{workspace_slug}/my/privacy": {
         parameters: {
             query?: never;
@@ -23222,6 +23239,57 @@ export interface components {
             pinterest?: string | null;
             /** Yandex */
             yandex?: string | null;
+        };
+        /** SiteTypeField */
+        SiteTypeField: {
+            /** Key */
+            key: string;
+            /** Label */
+            label?: string | null;
+            /** Type */
+            type: string;
+            /**
+             * Required
+             * @default false
+             */
+            required: boolean;
+            /** Options */
+            options?: string[] | null;
+            /** Helptext */
+            helpText?: string | null;
+        };
+        /**
+         * SiteTypeInfo
+         * @description One kind of thing this site lets a person keep: what to call it, where it lives and what it holds, so a site can build its pages
+         *     from what the workspace's packages provide instead of assuming it.
+         */
+        SiteTypeInfo: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Route */
+            route: string;
+            /** Title */
+            title?: string | null;
+            /** Intro */
+            intro?: string | null;
+            /** Emptytext */
+            emptyText?: string | null;
+            /** Icon */
+            icon?: string | null;
+            /**
+             * Order
+             * @default 100
+             */
+            order: number;
+            /**
+             * Takesfiles
+             * @default false
+             */
+            takesFiles: boolean;
+            /** Fields */
+            fields: components["schemas"]["SiteTypeField"][];
         };
         /** SiteUsersRead */
         SiteUsersRead: {
@@ -44570,6 +44638,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_types_api_app_users__workspace_slug__my_types_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Session"?: string | null;
+            };
+            path: {
+                workspace_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteTypeInfo"][];
                 };
             };
             /** @description Validation Error */
