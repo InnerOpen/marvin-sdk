@@ -1,3 +1,10 @@
+# [8.2.0](https://github.com/InnerOpen/marvin-sdk/compare/v8.1.0...v8.2.0) (2026-12-24)
+
+
+### Features
+
+* site sign-in pass-on call in the generated schema ([#53](https://github.com/InnerOpen/marvin-sdk/issues/53)) ([2b4d637](https://github.com/InnerOpen/marvin-sdk/commit/2b4d637cf89fdca88bbaf4e9d24bc5f73285548a))
+
 # [8.1.0](https://github.com/InnerOpen/marvin-sdk/compare/v8.0.0...v8.1.0) (2026-12-23)
 
 
