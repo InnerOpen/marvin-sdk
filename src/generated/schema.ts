@@ -3967,7 +3967,8 @@ export interface paths {
          *     Token format: marvin_tk_{43-random-characters}
          *
          *     Args:
-         *         data: Token name, description, integration_id
+         *         data: Token name, description, integration_id, and optionally the workspace to pin it to (group_id) and the most it
+         *             may act as there (role_cap, needs group_id)
          *
          *     Returns:
          *         LongLiveTokenWithToken: Token metadata with plaintext token
@@ -19597,6 +19598,7 @@ export interface components {
             integrationId: string;
             /** Groupid */
             groupId?: string | null;
+            roleCap?: components["schemas"]["WorkspaceRole"] | null;
         };
         /**
          * LongLiveTokenRead
@@ -19636,6 +19638,7 @@ export interface components {
             integrationId: string;
             /** Groupid */
             groupId?: string | null;
+            roleCap?: components["schemas"]["WorkspaceRole"] | null;
         };
         /**
          * LongLiveTokenUpdate
@@ -19677,6 +19680,7 @@ export interface components {
             enabled: boolean;
             /** Groupid */
             groupId?: string | null;
+            roleCap?: components["schemas"]["WorkspaceRole"] | null;
             /** Token */
             token: string;
             /** Createdat */
