@@ -258,10 +258,10 @@ const form = await platform.forms.getPublishedForm('my-workspace', 'contact');
 
 ### `submitForm(workspaceSlug, formSlug, data)`
 
-Submit to a form.
+Submit to a form. `data` is the form's field values by key, as the entry type names them, with `captchaToken` beside them when the form uses a CAPTCHA.
 
 ```typescript
-const result = await platform.forms.submitForm('my-workspace', 'contact', data);
+const result = await platform.forms.submitForm('my-workspace', 'contact', { name: 'John', email: 'john@example.com' });
 ```
 
 ## Scheduled Tasks

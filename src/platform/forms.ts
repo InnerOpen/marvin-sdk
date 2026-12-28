@@ -66,9 +66,9 @@ export class FormsModule {
     // Validate form data
     this.validateFormData(data);
 
-    return this.http.post<PlatformFormSubmission>(`/api/publish/${validWorkspace}/forms/${validForm}/submit`, {
-      dataJson: data,
-    });
+    // The route takes the submitted field values themselves (and `captchaToken` or the honeypot field beside them) as its body: it
+    // validates that object against the entry type's fields. Wrapped as `{ dataJson: data }` every field looked missing.
+    return this.http.post<PlatformFormSubmission>(`/api/publish/${validWorkspace}/forms/${validForm}/submit`, data);
   }
 
   /**

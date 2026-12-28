@@ -247,9 +247,8 @@ describe('FormsModule', () => {
     const calledUrl: string = http.post.mock.calls[0]![0]
     expect(calledUrl).toContain('my-workspace')
     expect(calledUrl).toBe('/api/publish/my-workspace/forms/contact/submit')
-    expect(http.post).toHaveBeenCalledWith(
-      '/api/publish/my-workspace/forms/contact/submit',
-      { dataJson: formData }
-    )
+    // the body is the field values themselves, as the route validates it (not wrapped in dataJson)
+    expect(http.post).toHaveBeenCalledWith('/api/publish/my-workspace/forms/contact/submit', formData)
+    expect(http.post.mock.calls[0]![1]).not.toHaveProperty('dataJson')
   })
 })
