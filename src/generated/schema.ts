@@ -25236,6 +25236,23 @@ export interface components {
             also?: {
                 [key: string]: string;
             };
+            /** When */
+            when?: components["schemas"]["WizardButtonCondition"][];
+        };
+        /**
+         * WizardButtonCondition
+         * @description One thing an entry must be for a button to show on it.
+         */
+        WizardButtonCondition: {
+            /** Field */
+            field: string;
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "eq" | "neq" | "set" | "unset";
+            /** Value */
+            value?: string | null;
         };
         /**
          * WizardRead
