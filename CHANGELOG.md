@@ -1,3 +1,10 @@
+## [8.2.1](https://github.com/InnerOpen/marvin-sdk/compare/v8.2.0...v8.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **platform:** submitForm posts the field values themselves ([#55](https://github.com/InnerOpen/marvin-sdk/issues/55)) ([c2f0d25](https://github.com/InnerOpen/marvin-sdk/commit/c2f0d25cadf2c71e81de95037060cbd37b7b77b5))
+
 # [8.2.0](https://github.com/InnerOpen/marvin-sdk/compare/v8.1.0...v8.2.0) (2026-12-24)
 
 
