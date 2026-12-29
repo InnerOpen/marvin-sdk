@@ -9504,6 +9504,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/workspace/backup-encryption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the workspace's backup keys
+         * @description The public keys this workspace's backup bundles are encrypted to (none: bundles are not encrypted by the workspace).
+         */
+        get: operations["get_backup_encryption_api_platform_workspace_backup_encryption_get"];
+        /**
+         * Set the workspace's backup keys
+         * @description Replace the public keys this workspace's bundles are encrypted to. OWNER or SUPER_ADMIN only.
+         *
+         *     Only public keys are stored (age `age1...` or SSH). Bundles made from now on are written as `<name>.zip.age` and open only with one of
+         *     these keys (and the platform's recovery key, if `includePlatformKey` and the operator set one): a lost key is a lost backup. Bundles
+         *     already written are not changed. An empty list turns the workspace's encryption off. Importing an encrypted bundle needs it
+         *     decrypted first.
+         */
+        put: operations["set_backup_encryption_api_platform_workspace_backup_encryption_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/workspace/backups/{filename}": {
         parameters: {
             query?: never;
@@ -15331,6 +15360,37 @@ export interface components {
              */
             method: string;
         };
+        /** BackupEncryptionRead */
+        BackupEncryptionRead: {
+            /** Recipients */
+            recipients: components["schemas"]["BackupRecipientRead"][];
+            /** Includeplatformkey */
+            includePlatformKey: boolean;
+            /**
+             * Platformkeyavailable
+             * @description Whether the operator set a recovery key that include_platform_key would add.
+             */
+            platformKeyAvailable: boolean;
+            /**
+             * Encrypted
+             * @description Whether bundles made now are encrypted: the workspace has at least one key.
+             */
+            encrypted: boolean;
+        };
+        /** BackupEncryptionUpdate */
+        BackupEncryptionUpdate: {
+            /**
+             * Recipients
+             * @description The keys to encrypt this workspace's bundles to. An empty list turns the workspace's encryption off.
+             */
+            recipients?: components["schemas"]["BackupRecipientIn"][];
+            /**
+             * Includeplatformkey
+             * @description Also encrypt to the platform's recovery key (when the operator set one), so the operator can restore a bundle if every key of yours is lost. Without it only your keys open the bundle.
+             * @default true
+             */
+            includePlatformKey: boolean;
+        };
         /** BackupHealthRead */
         BackupHealthRead: {
             /**
@@ -15342,6 +15402,40 @@ export interface components {
             targets: components["schemas"]["BackupTargetRead"][];
             /** Runs */
             runs: components["schemas"]["BackupRunRead"][];
+        };
+        /** BackupRecipientIn */
+        BackupRecipientIn: {
+            /**
+             * Key
+             * @description An age public key (age1...) or an SSH public key (ssh-ed25519 ... or ssh-rsa ...).
+             */
+            key: string;
+            /**
+             * Label
+             * @description Who or what it is for, shown beside its fingerprint.
+             * @default
+             */
+            label: string;
+        };
+        /** BackupRecipientRead */
+        BackupRecipientRead: {
+            /** Key */
+            key: string;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /**
+             * Kind
+             * @description "age" or "ssh"
+             */
+            kind?: string | null;
+            /**
+             * Fingerprint
+             * @description To compare by eye: the key's start and end (age) or ssh-keygen's SHA256 (SSH).
+             */
+            fingerprint: string;
         };
         /** BackupRunRead */
         BackupRunRead: {
@@ -42775,6 +42869,59 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    get_backup_encryption_api_platform_workspace_backup_encryption_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupEncryptionRead"];
+                };
+            };
+        };
+    };
+    set_backup_encryption_api_platform_workspace_backup_encryption_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BackupEncryptionUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupEncryptionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
