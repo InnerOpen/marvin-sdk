@@ -37441,7 +37441,9 @@ export interface operations {
                 operation_slug?: string | null;
                 status?: string | null;
                 entity_id?: string | null;
+                /** @description At most this many, newest first */
                 limit?: number;
+                /** @description Skip this many first (with `limit`, one page) */
                 offset?: number;
             };
             header?: never;
