@@ -15372,6 +15372,11 @@ export interface components {
              */
             platformKeyAvailable: boolean;
             /**
+             * Platformkeys
+             * @description Which recovery key(s): fingerprints only.
+             */
+            platformKeys?: components["schemas"]["PlatformKeyRead"][];
+            /**
              * Encrypted
              * @description Whether bundles made now are encrypted: the workspace has at least one key.
              */
@@ -15398,6 +15403,11 @@ export interface components {
              * Format: date-time
              */
             now: string;
+            /**
+             * Recoverykeys
+             * @default []
+             */
+            recoveryKeys: string[];
             /** Targets */
             targets: components["schemas"]["BackupTargetRead"][];
             /** Runs */
@@ -20931,6 +20941,19 @@ export interface components {
             } | null;
             /** Credential */
             credential?: string | null;
+        };
+        /** PlatformKeyRead */
+        PlatformKeyRead: {
+            /**
+             * Fingerprint
+             * @description To compare by eye with the key you hold: the key's start and end.
+             */
+            fingerprint: string;
+            /**
+             * Kind
+             * @description "age" or "ssh"; none when the operator set a value that is not a valid key
+             */
+            kind?: string | null;
         };
         /**
          * PlatformRole
