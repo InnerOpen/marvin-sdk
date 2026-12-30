@@ -10276,6 +10276,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * People a person field can offer
+         * @description The members of the current workspace, by name (their full name, or their username when they have none), A to Z. Any member of the
+         *     workspace may read it, since the entry form needs it to offer the choice; an email address or a role is never part of it. At most 500.
+         */
+        get: operations["list_people_api_platform_people_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/publish/{workspace_slug}": {
         parameters: {
             query?: never;
@@ -20549,6 +20570,19 @@ export interface components {
             pendingInvites: number;
             /** Membersusingsite */
             membersUsingSite: number;
+        };
+        /**
+         * PersonOption
+         * @description One member of the workspace, as a person field offers them: their user id and the name to show. No email, no role.
+         */
+        PersonOption: {
+            /**
+             * Id
+             * Format: uuid4
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** PersonRecordsOfType */
         PersonRecordsOfType: {
@@ -44059,6 +44093,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_people_api_platform_people_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonOption"][];
                 };
             };
         };
